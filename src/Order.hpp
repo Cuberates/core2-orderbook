@@ -3,17 +3,18 @@
 
 #include <cstdint>
 
+/** 
+ * @todo: These are ideally implemented as strong-types. 
+ * */
 using IdType = int32_t; 
 using PriceType = uint64_t; 
 using QuantityType = uint64_t; 
-
 enum class SideType { BUY, SELL }; 
 
 class Order {
    public: 
    Order(); 
    Order(IdType id, IdType symbol, SideType side, PriceType price, QuantityType quantity); 
-   
    IdType Id(); 
    IdType Symbol();
    SideType Side(); 
