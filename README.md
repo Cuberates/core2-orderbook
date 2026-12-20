@@ -45,25 +45,19 @@ cmake --build build
 ```bash
 ctest --test-dir build --output-on-failure
 ```
-For an optimized build, configure a separate directory with `-B build-release -DCMAKE_BUILD_TYPE=Release`, then build that directory.
+For an optimized build, configure a separate directory with `-B build-release -DCMAKE_BUILD_TYPE=Release -DORDERBOOK_TSAN=OFF`, then build that directory.
 
 To start clean, delete the build directory and configure again.
 
 Tests use GoogleTest and live in `tests/`. To build without tests and skip the download, configure with `-DBUILD_TESTING=OFF`.
 
-To check for data races, build with ThreadSanitizer (Clang or GCC):
+Every build uses ThreadSanitizer, so data races fail the tests. It slows programs down considerably, so turn it off for benchmarks or release binaries, and before using another sanitizer such as AddressSanitizer:
 
 ```bash
-cmake -S . -B build-tsan -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS=-fsanitize=thread
+cmake -S . -B build -DORDERBOOK_TSAN=OFF
 ```
 
-```bash
-cmake --build build-tsan
-```
-
-```bash
-ctest --test-dir build-tsan --output-on-failure
-```
+MSVC has no ThreadSanitizer, so Windows builds with it run without race checks.
 
 ## Using the library
 The library is header-only. From another CMake project:

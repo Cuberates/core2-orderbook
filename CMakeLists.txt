@@ -6,6 +6,18 @@ project(orderbook LANGUAGES CXX)
 
 find_package(Threads REQUIRED)
 
+# ThreadSanitizer is on for every build of this project, GoogleTest included.
+# It is not passed on to projects that consume the library.
+option(ORDERBOOK_TSAN "Build with ThreadSanitizer" ON)
+if(ORDERBOOK_TSAN AND PROJECT_IS_TOP_LEVEL)
+    if(MSVC)
+        message(WARNING "MSVC has no ThreadSanitizer; building without it.")
+    else()
+        add_compile_options(-fsanitize=thread)
+        add_link_options(-fsanitize=thread)
+    endif()
+endif()
+
 # Header-only library: consumers link orderbook::orderbook.
 add_library(orderbook INTERFACE)
 add_library(orderbook::orderbook ALIAS orderbook)

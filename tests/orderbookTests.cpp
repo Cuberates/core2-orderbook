@@ -218,7 +218,7 @@ void RunConcurrently(Work work) {
         threads.emplace_back([&, t] {
             start.arrive_and_wait();
             work(t);
-        });
+        }); 
     }
 }
 
