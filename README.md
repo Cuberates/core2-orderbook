@@ -1,5 +1,5 @@
 # Orderbook
-- A C++20 API for managing BUY/SELL orders on High-frequency trading systems. Designed to (hopefully) be header-only, strongly typed, thread-safe, and modular for efficient in high-volumn trading sessions, while being maintainable. Currently, weak types are implemented for demonstrative purposes. 
+- A C++20 API for managing orders on High-frequency trading systems. Designed to (hopefully) be header-only, strongly typed, thread-safe, and modular for efficient in high-volumn trading sessions, while being maintainable. Currently, weak types are implemented for demonstrative purposes. 
 
 ## High-level Design
 - Order (Abstraction of Order)
